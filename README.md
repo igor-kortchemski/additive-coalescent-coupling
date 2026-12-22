@@ -17,8 +17,9 @@ Links: [statements](AdditiveCoalescentCouplingChallenge.lean) · [correspondence
 **Verification status.** On 22 December 2026, a local version of the check of Lean's Comparator passed on
 the Lean sources of this repository (the Lean files of the first commit of this repository, identical to those checked): the Challenge and the Solution agree on every compared declaration and on every
 constant it reaches, they use only the permitted axioms, and the Solution replays in the kernel checkers
-`leanchecker` and NanoDa. **Not yet run:** the CI workflow of this repository and the full mechanical
-preflight of [Palomar](https://github.com/PalomarRegistry).
+`leanchecker` and NanoDa. In December 2026, the [CI workflow](.github/workflows/lean_action_ci.yml) of this repository passed on its first
+commit: the library and the Solution build with warnings as errors, the Challenge elaborates, and the 20
+numbered statements depend only on `propext`, `Classical.choice` and `Quot.sound`.
 <!-- END VERIFICATION STATUS -->
 
 ## Main results

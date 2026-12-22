@@ -187,8 +187,9 @@ review:
     Solution by leanchecker and NanoDa, passed on the Lean sources of this
     repository (the Lean files of the first commit of this repository, identical to those
     checked); it is not
-    an official Palomar report. Not yet run: the CI workflow of this repository
-    and the full mechanical Palomar preflight.
+    an official Palomar report. In December 2026, the CI workflow of this
+    repository passed on its first commit: build with warnings as errors, the
+    Challenge elaborated, and only the standard axioms in the 20 statements.
 alignment:
   namespace: AdditiveCoalescentCoupling
   statements:
