@@ -1,0 +1,296 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "Coupling Bertoin's and Aldous-Pitman's representations of the additive coalescent"
+  description: >-
+    Lean 4 formalization of 20 of the 21 numbered results of "Coupling
+    Bertoin's and Aldous-Pitman's representations of the additive coalescent"
+    by Igor Kortchemski and Paul Thevenin (Random Structures & Algorithms 65
+    (2024), 17-45). This entry compares Theorem 1.1 and Propositions 3.11, 3.18
+    and 4.3. Setting: a cut-rain source on a probability space consists of a
+    measurable random path e with the law of the standard Brownian excursion
+    on [0,1], a measurable sequence v of i.i.d. uniform variables on [0,1], and
+    a Poissonian rain given by independent Poisson measures of intensity
+    dt x du on unit slabs, with e, v and the slabs independent. T is the
+    Brownian CRT coded by 2e, with root the image of 0 and mass measure mu the
+    image of Lebesgue measure; the points U_0 = root and U_i (i >= 1), images
+    of the uniform variables, are used to place the rain on T, with intensity
+    dt x length measure; P_t is the set of cutpoints up to time t. The cut-tree
+    C is built from the cut distances of the U_i, with root rho, mass measure
+    nu, clock tau_x (the integral of 1/nu(C_z) along the segment from rho to x)
+    and the images of the cutpoints, which serve as targets of the Pac-Man
+    algorithm. The Pac-Man function F of C is, for h in [0,1], the sum of
+    tau times nu over the subtrees eaten by a Pac-Man of appetite h. Theorem
+    1.1: there is one measurable map Phi such that (i) for every cut-rain source
+    on a standard Borel probability space, G = Phi(code of (T, P)) has the law
+    of the Brownian excursion and, almost surely, for every t >= 0, the
+    nonincreasing rearrangement of the mu-masses of the connected components of
+    T minus P_t equals that of the lengths of the excursions of
+    (G(s) - t s), 0 <= s <= 1, above its running infimum; (ii) on any
+    probability space, if b is a measurable random path with the law of the
+    Brownian excursion and u a measurable sequence of i.i.d. uniform variables
+    on [0,1] independent of b, there is a measurable map Psi such that Psi(b, u)
+    is a cut-rain source on the same space and Phi(code of Psi(b, u)) = b
+    almost surely. The code of (T, P) is the law, given (T, P), of the distances
+    between the root and fresh i.i.d. mass samples and of the numbers of
+    cutpoints on the segments between them up to each rational time.
+    Proposition 3.11: for every cut-rain source on a standard Borel probability
+    space, almost surely, for every t >= 0, the identity of Theorem 1.1(i)
+    holds with the Pac-Man function F of C in place of G. Proposition 3.18: for
+    every such source, F has the law of the Brownian excursion. Proposition
+    4.3: there is a map Xi from C([0,1], R) such that Xi(f) is a half-routed
+    tree for every f (a compact rooted binary real tree with an initial target
+    leaf, for each branchpoint b a leaf H_b in the subtree above b, a consistency
+    condition on these half-routings, and a probability measure carried by
+    the leaves), and (i) for every cut-rain source on a standard Borel
+    probability space, almost surely,
+    the cut-tree with its initial target, its half-routings and nu is a
+    half-routed tree, and is isomorphic to Xi(F); (ii) for almost every f under
+    the law of the Brownian excursion, the Pac-Man function of Xi(f) is f. In
+    Propositions 3.11, 3.18 and 4.3, F is an element of C([0,1], R), equal to
+    the zero function if the Pac-Man function is not continuous, an event of
+    probability zero.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J25, 60J65, 60C05]
+sources:
+  - title: "Coupling Bertoin's and Aldous-Pitman's representations of the additive coalescent"
+    authors: [Igor Kortchemski, Paul Thévenin]
+    id: arXiv:2301.01153v3
+    type: paper
+    location: https://arxiv.org/abs/2301.01153v3
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Random Structures & Algorithms 65 (2024), 17-45, doi:10.1002/rsa.21206,
+      with the same numbering. Igor Kortchemski, a coauthor of the paper,
+      directed the formalization; Paul Thevenin is an author of the paper, not a
+      contributor to the formalization. The paper is not redistributed in this
+      repository and is not covered by the code license.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      Lake dependency (package bgw), v1.1.1, commit
+      36f785f75a74ebbe35231a7976e0c8d97f70fdc8: Brownian excursion, Brownian CRT,
+      Poisson measures, the rain on the CRT, and the theorem of Bertoin and
+      Miermont on the law of the cut-tree (Theorem 2.1 of the paper). The
+      Challenge does not import it; it restates every definition it reaches.
+status:
+  scope: >-
+    The repository proves 20 theorems, one for each of Theorem 1.1, Theorem 2.1,
+    Lemma 2.2, Lemma 3.2, Proposition 3.4, Lemmas 3.5-3.10, Proposition 3.11,
+    Lemmas 3.12 and 3.13, Proposition 3.15, Lemma 3.16, Proposition 3.18,
+    Theorems 4.1 and 4.2, and Proposition 4.3. Theorems 2.1, 4.1 and 4.2, cited
+    by the paper, are proved, not assumed. Theorem 3.17 (Chassaing and Janson,
+    Ann. Probab. 29 (2001), Theorem 2.6) is not formalized; the paper uses it
+    only in its proof of Lemma 3.16, and the Lean proof of that lemma does not
+    use it. The remarks are out of scope. This entry compares Theorem 1.1 and
+    Propositions 3.11, 3.18 and 4.3, restated in
+    AdditiveCoalescentCouplingChallenge.lean with Mathlib imports only; the other
+    16 theorems are proved but not restated in the Challenge. The Challenge has
+    four definition holes, each determined by compared theorems:
+    BGW.Fragmentation.codedMarks by codedMarks_zero and codedMarks_succ;
+    BGW.Fragmentation.rainMeasure by rainMeasure_apply, its value on every
+    measurable set; BGW.Fragmentation.brownianCutLocations by
+    brownianCutLocations_eq_rainCuts; BGW.MetricMeasure.rootedArcPseudoMetric by
+    RootedArc.dist_eq, its distance. The well-definedness facts used by the
+    definitions, among them the existence of Brownian motion and the Kolmogorov
+    extension, are holes in the Challenge and compared theorems, proved in the
+    library or its dependency.
+  # The sorries of the Challenge are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: AdditiveCoalescentCoupling.theorem_1_1
+      file: AdditiveCoalescentCoupling/Statements/Batch1.lean
+      comparator_config: comparator.json
+    - declaration: AdditiveCoalescentCoupling.proposition_3_11
+      file: AdditiveCoalescentCoupling/Statements/Batch2.lean
+      comparator_config: comparator.json
+    - declaration: AdditiveCoalescentCoupling.proposition_3_18
+      file: AdditiveCoalescentCoupling/Statements/Batch2.lean
+      comparator_config: comparator.json
+    - declaration: AdditiveCoalescentCoupling.proposition_4_3
+      file: AdditiveCoalescentCoupling/Statements/Batch3.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents orchestrated by Claude Opus
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0. Proofs by DeepSeek V4.1 Flash and Kimi
+        K3.1 Pro, with contributions from GPT-6.2 Sol. Research, proof plans and
+        statement reviews by GPT-6.3 Astra. Statement drafting, orchestration,
+        the Challenge and audits by Claude Opus and Sonnet. Second statement
+        reviewer Gemini Carbon High.
+      prompting_notes: >-
+        Formalize the numbered results of the paper, self-contained, preserving
+        hypotheses, quantifiers and boundary cases; when a printed statement or
+        definition is faulty, record the correction; freeze the statements
+        before the proofs.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Audits by AI models
+    are not human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    The corrections are explained in FORMALIZATION_REPORT.md. Two definitions
+    used by Propositions 3.11, 3.18 and 4.3 are corrected. The recursion of the
+    Pac-Man algorithm is H_{k+1} = H_k - nu(...), not h - nu(...), in agreement
+    with the paper's own formula for h. The image of a side of a branchpoint is
+    the limit of the labels of that side whose segment to the cutpoint carries
+    no other cutpoint up to time n, as n tends to infinity; the printed
+    definition, by any sequence of samples converging to the cutpoint, depends
+    on the sequence. Four statements that are not compared are corrected: Lemma
+    2.2 is for the components of positive mass; the converses of Lemma 3.7
+    exclude the target leaves; Lemma 3.12 assumes h' > 0; the input of Theorem
+    4.2 includes the label 0, the image of the root. Theorem 3.17, not
+    formalized, should be read for a > 0. Form choices: "measurable with respect
+    to (T, P)" in Theorem 1.1(i) is expressed with the code of (T, P); the
+    results on the cut-tree are for sources on a standard Borel probability
+    space; Xi in Proposition 4.3 is defined on C([0,1], R), equality of
+    half-routed trees is a measure-preserving isometry that respects the root
+    and the half-routings, and, as in the paper, no measurability of Xi is
+    claimed; Theorem 4.1 is the printed existence statement, and the explicit
+    shuffle of Broutin and Wang is not formalized. Proofs that bypass the
+    paper's argument: Theorem 1.1(ii) is proved by disintegration, not through
+    Theorem 4.2 and Proposition 4.3; Proposition 3.18 through finite Cayley trees
+    explored in a Prim order, not through Proposition 3.15; Proposition 3.15 by
+    a contraction argument, which does not use its hypothesis that f is
+    nonnegative; Lemma 3.16 by time inversion and Pitman's transform, not
+    through Theorem 3.17; Proposition 4.3 with a map Xi obtained by choice, not
+    by a stick-breaking construction. The law of e in the definition of a
+    cut-rain source is given by the Vervaat transform of the Brownian bridge,
+    and the excursion law in the conclusions by the norm of three independent
+    Brownian bridges; the dependency proves that they are equal.
+review:
+  status: agent-audited; the 20 statements provisionally approved by two independent AI reviewers before the proofs and ratified by the author afterwards; proofs kernel-checked, not human-reviewed
+  notes: >-
+    The 20 statements were drafted on 21 December 2026 and reviewed by blind
+    read-back. Before any proof work, each was provisionally approved by two
+    independent blind reviewers, GPT-6.3 Astra and Gemini Carbon High. The statements were
+    frozen on 21 December 2026, before proof work, and the proofs did not change
+    them. Igor Kortchemski ratified the 20 statements and the corrections and
+    choices of form on 22 December 2026, after the proofs were complete. Every
+    proof was reviewed before integration by a model that had not written it, and
+    the proofs of the four compared results were audited along their whole chain
+    of lemmas. On 22 December 2026, a local comparison of the Challenge with the
+    Solution, with the check of the permitted axioms and the replay of the
+    Solution by leanchecker and NanoDa, passed on the Lean sources of this
+    repository (the Lean files of the first commit of this repository, identical to those
+    checked); it is not
+    an official Palomar report. Not yet run: the CI workflow of this repository
+    and the full mechanical Palomar preflight.
+alignment:
+  namespace: AdditiveCoalescentCoupling
+  statements:
+    - source: 'Theorem 1.1'
+      lean: AdditiveCoalescentCoupling.theorem_1_1
+      module: AdditiveCoalescentCoupling.Statements.Batch1
+      status: proved
+      note: 'The coupling, parts (i) and (ii); compared'
+    - source: 'Theorem 2.1'
+      lean: AdditiveCoalescentCoupling.theorem_2_1
+      module: AdditiveCoalescentCoupling.Statements.Batch1
+      status: proved
+      note: 'Law of the cut-tree, proved in random-trees-lean; not compared'
+    - source: 'Lemma 2.2'
+      lean: AdditiveCoalescentCoupling.lemma_2_2
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'For the components of positive mass (corrected); not compared'
+    - source: 'Lemma 3.2'
+      lean: AdditiveCoalescentCoupling.lemma_3_2
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'F is bounded by the height of the cut-tree; not compared'
+    - source: 'Proposition 3.4'
+      lean: AdditiveCoalescentCoupling.proposition_3_4
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'F is finite and continuous; not compared'
+    - source: 'Lemma 3.5'
+      lean: AdditiveCoalescentCoupling.lemma_3_5
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Infinite record sequences; not compared'
+    - source: 'Lemma 3.6'
+      lean: AdditiveCoalescentCoupling.lemma_3_6
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Strict monotonicity of h_1; not compared'
+    - source: 'Lemma 3.7'
+      lean: AdditiveCoalescentCoupling.lemma_3_7
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Converses for points that are not target leaves (corrected); not compared'
+    - source: 'Lemma 3.8'
+      lean: AdditiveCoalescentCoupling.lemma_3_8
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Mass times clock tends to 0 at the leaves; not compared'
+    - source: 'Lemma 3.9'
+      lean: AdditiveCoalescentCoupling.lemma_3_9
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Bounds on h_1(x) - h; not compared'
+    - source: 'Lemma 3.10'
+      lean: AdditiveCoalescentCoupling.lemma_3_10
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Bound on the increments of F; not compared'
+    - source: 'Proposition 3.11'
+      lean: AdditiveCoalescentCoupling.proposition_3_11
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'Component masses and excursion lengths of F; compared'
+    - source: 'Lemma 3.12'
+      lean: AdditiveCoalescentCoupling.lemma_3_12
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'With a positive second parameter (corrected); not compared'
+    - source: 'Lemma 3.13'
+      lean: AdditiveCoalescentCoupling.lemma_3_13
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'nu is the image of Lebesgue measure; not compared'
+    - source: 'Proposition 3.15'
+      lean: AdditiveCoalescentCoupling.proposition_3_15
+      module: AdditiveCoalescentCoupling.Statements.Batch1
+      status: proved
+      note: 'Characterization of the excursion law; nonnegativity hypothesis unused by the proof; not compared'
+    - source: 'Lemma 3.16'
+      lean: AdditiveCoalescentCoupling.lemma_3_16
+      module: AdditiveCoalescentCoupling.Statements.Batch1
+      status: proved
+      note: 'The excursion satisfies (i), (ii), (iii); not compared'
+    - source: 'Proposition 3.18'
+      lean: AdditiveCoalescentCoupling.proposition_3_18
+      module: AdditiveCoalescentCoupling.Statements.Batch2
+      status: proved
+      note: 'F has the law of the Brownian excursion; compared'
+    - source: 'Theorem 4.1'
+      lean: AdditiveCoalescentCoupling.theorem_4_1
+      module: AdditiveCoalescentCoupling.Statements.Batch1
+      status: proved
+      note: 'Existence of the shuffled tree, as printed; not compared'
+    - source: 'Theorem 4.2'
+      lean: AdditiveCoalescentCoupling.theorem_4_2
+      module: AdditiveCoalescentCoupling.Statements.Batch3
+      status: proved
+      note: 'Recovery with the label 0 in the input (corrected); not compared'
+    - source: 'Proposition 4.3'
+      lean: AdditiveCoalescentCoupling.proposition_4_3
+      module: AdditiveCoalescentCoupling.Statements.Batch3
+      status: proved
+      note: 'The map Xi, parts (i) and (ii); compared'
+acknowledgements: >-
+  Lean, Mathlib and random-trees-lean.

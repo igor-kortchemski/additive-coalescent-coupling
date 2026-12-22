@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Coupling Bertoin's and Aldous-Pitman's representations of the additive coalescent: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/additive-coalescent-coupling
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - additive coalescent
+  - Brownian continuum random tree
+  - Aldous-Pitman fragmentation
+  - Brownian excursion
+  - cut-tree
+abstract: >-
+  Lean 4 formalization of "Coupling Bertoin's and Aldous-Pitman's
+  representations of the additive coalescent" by Igor Kortchemski and Paul
+  Thévenin (Random Structures & Algorithms 65 (2024), 17-45). Twenty of the 21
+  numbered theorems, propositions and lemmas of the paper are stated and proved,
+  including three theorems that the paper cites; Theorem 3.17, quoted from
+  Chassaing and Janson, is not formalized and not used. The main results are the
+  coupling of the Aldous-Pitman fragmentation of the Brownian CRT with
+  Bertoin's fragmentation of a Brownian excursion with drift (Theorem 1.1), the
+  identity between component masses and excursion lengths for the Pac-Man
+  function of the cut-tree (Proposition 3.11), the law of this function
+  (Proposition 3.18), and the recovery of the cut-tree with half of its routings
+  from it (Proposition 4.3). The report records the corrections to the paper. The
+  proofs use only the axioms propext, Classical.choice and Quot.sound. Produced
+  with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Coupling Bertoin's and Aldous-Pitman's representations of the additive coalescent"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+      - family-names: Thévenin
+        given-names: Paul
+    journal: "Random Structures & Algorithms"
+    volume: 65
+    year: 2024
+    start: 17
+    end: 45
+    doi: 10.1002/rsa.21206
+    url: https://doi.org/10.1002/rsa.21206

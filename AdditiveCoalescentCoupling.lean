@@ -1,0 +1,12 @@
+module
+
+public import AdditiveCoalescentCoupling.Defs.Ranking
+public import AdditiveCoalescentCoupling.Defs.Contact
+public import AdditiveCoalescentCoupling.Defs.Source
+public import AdditiveCoalescentCoupling.Statements.Batch1
+public import AdditiveCoalescentCoupling.Defs.CutTree
+public import AdditiveCoalescentCoupling.Defs.PacMan
+public import AdditiveCoalescentCoupling.Statements.Batch2
+public import AdditiveCoalescentCoupling.Defs.Recovery
+public import AdditiveCoalescentCoupling.Statements.Batch3
+public import AdditiveCoalescentCoupling.Interface.Companion
