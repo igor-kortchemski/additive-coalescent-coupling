@@ -190,6 +190,10 @@ review:
     an official Palomar report. In December 2026, the CI workflow of this
     repository passed on its first commit: build with warnings as errors, the
     Challenge elaborated, and only the standard axioms in the 20 statements.
+    In December 2026, the submitter's full mechanical Palomar preflight (pipeline
+    44e9b92, profile palomar-standard-v1) passed on commit b513be5: build,
+    Comparator, and replay in con-ron and NanoDa; later commits change
+    documentation only. It is distinct from Palomar's own verification.
 alignment:
   namespace: AdditiveCoalescentCoupling
   statements:

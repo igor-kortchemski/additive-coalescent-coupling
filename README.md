@@ -20,6 +20,10 @@ constant it reaches, they use only the permitted axioms, and the Solution replay
 `leanchecker` and NanoDa. In December 2026, the [CI workflow](.github/workflows/lean_action_ci.yml) of this repository passed on its first
 commit: the library and the Solution build with warnings as errors, the Challenge elaborates, and the 20
 numbered statements depend only on `propext`, `Classical.choice` and `Quot.sound`.
+In December 2026, the submitter's full mechanical preflight of [Palomar](https://github.com/PalomarRegistry)
+(pipeline `44e9b92`, profile `palomar-standard-v1`) passed on commit `b513be5`: build, Comparator, and replay
+in the kernels con-ron and NanoDa. Later commits change documentation only. This preflight is distinct from
+Palomar's own verification of a submitted commit.
 <!-- END VERIFICATION STATUS -->
 
 ## Main results
