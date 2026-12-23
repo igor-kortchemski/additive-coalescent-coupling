@@ -13,9 +13,9 @@ Conventions. `I = [0,1]`. The standard Brownian excursion `e` codes the Brownian
 e)`), rooted at the image of `0`, with mass measure the image of Lebesgue measure. A cut-rain source (`IsBrownianCutRainSource P e v points ξ`) carries `e` (law of the Vervaat
 transform of the Brownian bridge), i.i.d. uniform times `v` (marks `U_0 = root`, `U_{i+1} = ` image of `v i`) and, independently, a Poisson rain on unit slabs `(stick, time,
 offset)`, each a finite list of atoms of a Poisson measure of intensity `dt ⊗ du` on `(0,1] × (0,1)`. The hypothesis states the law of `e` with `VervaatBridge.law`, the
-conclusions use `excursionLaw` (`StandardBrownianExcursion.law`, the norm of three Brownian bridges): the library proves them equal, this file does not. An atom `(t, u)` on
-slab `(k, a, b)` is the cut at time `a + t` on the `k`-th stick of the stick-breaking construction of `T` from `U_0, U_1, …`, at distance `b + u` from `U_{k+1}`. `rainMeasure
-e v points` (the project abbrev `AdditiveCoalescentCoupling.rainMeasure` over the hole `BGW.Fragmentation.rainMeasure`) is the resulting point measure on `ℝ≥0 × T` (intensity
+conclusions use `excursionLaw` (`StandardBrownianExcursion.law`, the norm of three Brownian bridges). The library proves these laws equal. For stick `k` of length `ℓ k`
+in the construction from `U_0, U_1, …`, an atom `(t, u)` on slab `(k, a, b)` gives a cut at time `a + t`, at distance `b + u` from `U_{k+1}`, exactly when `0 < b + u < ℓ k`.
+`rainMeasure e v points` (the project abbrev `AdditiveCoalescentCoupling.rainMeasure` over the hole `BGW.Fragmentation.rainMeasure`) is the resulting point measure on `ℝ≥0 × T` (intensity
 `dt ⊗` length measure); `cutSet e v points t` (the paper's `𝒫_t`) is the set of its locations up to time `t`. The cut-tree is the completed rooted-arc tree of the cut-distance
 array of the root and the marks (`cutArray`), with root `ρ`, the empirical limit `ν` of the marks, and its routing; `pacPath` is the Pac-Man function `F` of a routed tree.
 Outside the range where an object makes sense its definition gives a junk value (`0`, a Dirac mass, a chosen point), named in its docstring; the statements hold almost surely,
@@ -615,7 +615,7 @@ noncomputable def componentMasses {X : Type*} [TopologicalSpace X] [MeasurableSp
 /-! ## The source, its rain and its code (formalization) -/
 /-- The law of the standard Brownian excursion on `[0,1]`. -/
 noncomputable abbrev excursionLaw : ProbabilityMeasure C(I, ℝ) := StandardBrownianExcursion.law
-/-- `P_t`: the points of the CRT hit by the rain before time `t`. -/
+/-- `P_t` consists of the points of the CRT hit by the rain at or before time `t`. -/
 noncomputable abbrev cutSet (e : C(I, ℝ)) (v : ℕ → I) (points : RainSlab → FiniteSlab)
     (t : ℝ) : Set (CRT e) := brownianCutLocations e v points t
 /-- The slab point measures of a coded rain. -/
@@ -879,17 +879,17 @@ open scoped BGW.MetricMeasure.RootedArcCompletion
 /-- **Proposition 3.11** (`prop:tailles`). Almost surely, for every `t ≥ 0`, the nonincreasing
 rearrangement of the masses of the connected components of `𝒯 \ 𝒫_t` is the same as the
 nonincreasing rearrangement of the lengths of the excursions of `(F(h) - t h)_{0 ≤ h ≤ 1}` above
-its running infimum. Here `pacPath` is `F` as a continuous function, and the zero function if `F` is not
-continuous (a null event, Proposition 3.4): the statement also asserts that `F` is a.s. continuous and finite. -/
+its running infimum. Proposition 3.4 separately proves that `F` is almost surely finite and
+continuous, so the path `pacPath` used here agrees with `F` almost surely. -/
 theorem proposition_3_11 {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : ProbabilityMeasure Ω}
     {e : Ω → C(I, ℝ)} {v : Ω → ℕ → I} {points : Ω → RainSlab → FiniteSlab}
     {ξ : Ω → RainSlab → Measure (ℝ≥0 × ℝ)} (hP : IsBrownianCutRainSource P e v points ξ) :
     ∀ᵐ ω ∂(P : Measure Ω), ∀ t : ℝ, 0 ≤ t → componentMasses (crtMass (e ω)) (cutSet (e ω) (v ω) (points ω) t) =
         excursionLengths (routedCutTree (e ω) (v ω) (points ω)).pacPath t := by
   sorry
-/-- **Proposition 3.18** (`prop:loie`). The Pac-Man function `F` of the cut-tree has the law of
-the standard Brownian excursion; `pacPath` is `F` if continuous, else `0` (a null event, Proposition 3.4), so
-`F` is also a.s. continuous and finite. -/
+/-- **Proposition 3.18** (`prop:loie`). The cut-tree's `pacPath` has the law of the standard
+Brownian excursion. Proposition 3.4 separately proves that the Pac-Man function `F` is almost
+surely finite and continuous, so `pacPath` agrees with `F` almost surely. -/
 theorem proposition_3_18 {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : ProbabilityMeasure Ω}
     {e : Ω → C(I, ℝ)} {v : Ω → ℕ → I} {points : Ω → RainSlab → FiniteSlab}
     {ξ : Ω → RainSlab → Measure (ℝ≥0 × ℝ)} (hP : IsBrownianCutRainSource P e v points ξ) :
@@ -979,9 +979,9 @@ noncomputable def cutHalfRoutedTree (e : C(I, ℝ)) (v : ℕ → I) (points : Ra
 `Ξ : C([0,1],ℝ) → 𝕋_HR` (defined on all of `C([0,1],ℝ)`: the paper's domain `C([0,1],[0,∞])` has extended
 values that do not occur; every value is a compact rooted binary real tree, in `Type`, with a consistent
 collection of half-routings, including `H_ρ`, and a probability measure carried by its leaves)
-such that (equality in `𝕋_HR` is `IsIsomorphic`: an onto isometry preserving the root, `H_ρ`, `H` at
-branchpoints and the measure; `pacPath` is `F` if continuous, else `0`, a null event, so (i) also asserts that
-`F` is a.s. continuous and finite):
+satisfying (i) and (ii). An isomorphism preserves distances, the root, `H_ρ`, `H` at branchpoints
+and the measure, and is onto. Proposition 3.4 proves that `F` is almost surely finite and continuous.
+`HalfAgreement.ae_half_pacPath_eq` proves that the half-routed and full paths agree almost surely.
 (i) for every cut-rain source, almost surely the semi-enriched cut-tree `(𝒞, 𝓗, ν)` (with
 `H_ρ = 0`, `H_b = ℓ̄(b)`) belongs to `𝕋_HR` and `Ξ(𝖷(𝒞, 𝓗, ν))` is isomorphic to `(𝒞, 𝓗, ν)`;
 (ii) for a standard Brownian excursion `𝕖`, almost surely `𝖷(Ξ(𝕖)) = 𝕖`. -/

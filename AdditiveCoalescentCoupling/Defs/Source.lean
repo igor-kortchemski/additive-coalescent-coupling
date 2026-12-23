@@ -15,7 +15,7 @@ Brownian CRT is the tree `T` coded by `2e` (`Coding.Space (codedExcursion e)`), 
 image of `0` and carrying the mass measure (Lebesgue pushforward), and the rain is a Poisson
 point measure on `ℝ≥0 × T` of intensity `dt ⊗ λ` (length measure on the skeleton).
 
-`cutSet e v points t` is the set `P_t` of points of `T` hit by the rain before time `t`.
+`cutSet e v points t` is the set `P_t` of points of `T` hit by the rain at or before time `t`.
 
 To express "measurable with respect to `(T, P)`" (Theorem 1.1(i)), `observationCode` encodes a
 rooted measured tree with a rain by the joint law of the distances and the rain counts between
@@ -60,7 +60,7 @@ noncomputable abbrev rainMeasure (e : C(I, ℝ)) (v : ℕ → I) (points : RainS
   geometricRainMeasure (Coding.fourPoint (codedExcursion e))
     (fun a b => (Coding.isRealTree (codedExcursion e) a b).1) (codedMarks e v) points
 
-/-- `P_t`: the points of the CRT hit by the rain before time `t`. -/
+/-- `P_t` consists of the points of the CRT hit by the rain at or before time `t`. -/
 noncomputable abbrev cutSet (e : C(I, ℝ)) (v : ℕ → I) (points : RainSlab → FiniteSlab)
     (t : ℝ) : Set (CRT e) :=
   brownianCutLocations e v points t
